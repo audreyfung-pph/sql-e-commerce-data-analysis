@@ -1,77 +1,76 @@
-# SQL E-commerce Data Analysis
+# Traffic Source Analysis & Bid Optimisation
 
-## 1. Project Overview
+Part of the **SQL E-commerce Data Analysis** project, based on the fictional *Maven Fuzzy Factory* database from Maven Analytics' course *Advanced SQL: MySQL for Ecommerce Data Analysis*.
 
-This repository contains a series of SQL-based analyses of an e-commerce business, using MySQL to explore business data, investigate key business questions, and generate actionable insights.
+## Overview
 
-The project follows an iterative, business-driven approach to data analysis. Each investigation starts with a business question, uses SQL to explore the relevant data, and interprets the findings to identify potential business opportunities or areas requiring further investigation.
+This analysis follows one line of investigation: find the largest traffic source, assess how well it converts, and test whether bid changes show up in traffic. Each step answers a business question, and its result raises the next.
 
-The analyses are based on the fictional e-commerce business database **Maven Fuzzy Factory**, provided as part of the Maven Analytics course.
+| Step | Question | Script |
+|---|---|---|
+| 1 | Which traffic source drives the most sessions? | `01_Finding_Top_Traffic_Sources.sql` |
+| 2 | How well does that source convert? | `02_Traffic_Source_Conversion_Rate.sql` |
+| 3 | Did lowering the bid reduce traffic? | `03_Traffic_Source_Trending.sql` |
+| 4 | Do desktop and mobile convert differently? | `04_Bid_Optimization_for_Paid_Traffic.sql` |
+| 5 | Did device-specific bid changes shift traffic? | `05_Trending_with_Granular_Segments.sql` |
 
-**Key Areas of Analysis:**
+## Step 1: Finding the Top Traffic Source
 
-1. Traffic Source Analysis & Bid Optimisation
-2. Website Performance Analysis
-3. [Analysis Area 3 — To Be Added]
-4. [Analysis Area 4 — To Be Added]
+**Question:** Which UTM source and campaign generate the most website sessions?
 
-### 2.1 Traffic Source Analysis & Bid Optimisation
+Sessions before 12 April 2012 were grouped by `utm_source`, `utm_campaign` and `http_referer`.
 
-This analysis investigates the performance of the different traffic sources driving visitors to Maven Fuzzy Factory, with a particular focus on the `gsearch / nonbrand` campaign.
+**Finding:** `gsearch / nonbrand` is the largest source of traffic, so it becomes the focus of the rest of the analysis.
 
-The investigation progresses from identifying the largest traffic source to evaluating its conversion performance, examining changes in traffic volume following bid adjustments, and exploring differences in performance between desktop and mobile users.
+## Step 2: Measuring Conversion Rate
 
-**Key Business Questions:**
+**Question:** How effectively does `gsearch / nonbrand` turn sessions into orders?
 
-- Which traffic sources generate the most website sessions?
-- How effectively does the largest traffic source convert visitors into orders?
-- Did a reduction in advertising bids correspond with a decrease in website traffic?
-- Do desktop and mobile users have significantly different conversion rates?
-- Are device-specific bid adjustments reflected in subsequent traffic patterns?
+Sessions were joined to orders (`LEFT JOIN`) to calculate the session-to-order conversion rate for sessions before 14 April 2012.
 
-**Key Findings:**
+| sessions | orders | session_to_order_conv_rt |
+|---|---|---|
+| 3895 | 112 | 2.88% |
 
-- Google's non-brand search campaign (`gsearch / nonbrand`) is the largest source of website traffic.
-- The campaign has a relatively low session-to-order conversion rate, raising questions about the efficiency of its advertising spend.
-- Website sessions from the campaign decreased following a bid reduction on 12 April 2012.
-- Desktop traffic has a conversion rate of **3.373%**, compared with **0.096%** for mobile traffic.
-- Subsequent traffic trends show decreasing mobile sessions and increasing desktop sessions, consistent with the intended direction of device-specific bid adjustments.
+**Finding:** The conversion rate is low [(x.xx%)], which raises questions about whether the campaign's ad spend is being used efficiently. The company responded by reducing its bid on 12 April 2012.
 
-**Business Implications:**
+## Step 3: Trending Sessions After the Bid Reduction
 
-The substantial difference in conversion performance between desktop and mobile suggests an opportunity to optimise advertising bids by device type.
+**Question:** Is the bid reduction reflected in website traffic?
 
-However, traffic volume and conversion rates alone are insufficient to establish whether the bid adjustments improved overall profitability. Further analysis of advertising costs, revenue and return on advertising spend (ROAS) would be needed.
+Weekly `gsearch / nonbrand` sessions were tracked up to 12 May 2012.
 
-**SQL Techniques Used:**
+![Weekly gsearch nonbrand sessions](./images/weekly_sessions.png)
 
-- Aggregation and grouping
-- `GROUP BY` and `ORDER BY`
-- `LEFT JOIN`
-- Conditional aggregation
-- Date filtering
-- Weekly time-series analysis
-- Conversion rate calculation
+**Finding:** Sessions fell after the bid reduction, consistent with lower bids buying less traffic.
 
-For the detailed investigation and SQL queries, see the [Traffic Source Analysis](./traffic_source_analysis/README.md) folder.
+## Step 4: Segmenting by Device Type
 
-### 2.2 Website Performance Analysis
+**Question:** The campaign had been bid uniformly across devices. Do some devices perform better than others?
 
-### 2.3 [Analysis Area 3 — To Be Added]
+Sessions, orders and conversion rate were broken down by `device_type` for sessions before 11 May 2012.
 
-### 2.4 [Analysis Area 4 — To Be Added]
+| device_type | sessions | orders | conv_rt |
+|---|---|---|---|
+| desktop | 3911 | 146 | 3.373% |
+| mobile | 2492 | 24 | 0.096% |
 
-## 3. Tools & Technologies
+**Finding:** Desktop converts far better than mobile (**3.373%** vs **0.096%**). This suggests shifting bids away from mobile and towards desktop.
 
-- **Database:** MySQL
-- **Query Language:** SQL
-- **Database:** Maven Fuzzy Factory — a fictional e-commerce business database provided by Maven Analytics.
-- **Key SQL Techniques:** Data aggregation, joins, conditional aggregation, filtering, subqueries, conversion rate calculations and time-series analysis.
+## Step 5: Checking the Effect of Device-Level Bids
 
-## 4. Acknowledgements
+**Question:** Did the device-specific bid adjustments change traffic as intended?
 
-This project is based on the course **Advanced SQL: MySQL for Ecommerce Data Analysis** by Maven Analytics.
+Weekly desktop and mobile sessions were compared using conditional aggregation (`COUNT(DISTINCT CASE WHEN ...)`) between 15 April and 9 June 2012.
 
-The fictional Maven Fuzzy Factory database and course exercises provide the foundation for the business questions and analytical investigations presented in this repository.
+![Weekly desktop vs mobile sessions](./images/weekly_sessions_by_device.png)
 
-The SQL queries, analysis and interpretation of findings are documented as part of my ongoing development of practical SQL and data analysis skills.
+**Finding:** Mobile sessions decreased while desktop sessions increased, in line with the intended direction of the adjustments.
+
+## Business Implications
+
+The gap in conversion between desktop and mobile is a clear opportunity to optimise bids by device. However, traffic volume and conversion rates alone cannot show whether the changes improved profitability. That would require further analysis of advertising costs, revenue and return on ad spend (ROAS).
+
+## SQL Techniques
+
+`GROUP BY` / `ORDER BY` aggregation · `LEFT JOIN` · conditional aggregation · date filtering · weekly time-series analysis · conversion rate calculation
