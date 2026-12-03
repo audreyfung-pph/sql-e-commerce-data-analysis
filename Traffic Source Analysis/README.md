@@ -1,144 +1,76 @@
 # Traffic Source Analysis & Bid Optimisation
 
-## 1. Project Overview
+Part of the **SQL E-commerce Data Analysis** project, based on the fictional *Maven Fuzzy Factory* database from Maven Analytics' course *Advanced SQL: MySQL for Ecommerce Data Analysis*.
 
-This analysis explores the performance of different traffic sources driving visits to the Maven Fuzzy Factory e-commerce website. The objective is to identify the most significant traffic sources, evaluate their effectiveness in generating orders, and investigate opportunities to optimise paid advertising bids.
+## Overview
 
-Using MySQL, the analysis follows an iterative, question-driven approach: starting with a broad investigation of traffic sources, drilling down into campaign performance, and eventually examining performance across different device types.
+This analysis follows one line of investigation: find the largest traffic source, assess how well it converts, and test whether bid changes show up in traffic. Each step answers a business question, and its result raises the next.
 
-**Key areas of investigation:**
+| Step | Question | Script |
+|---|---|---|
+| 1 | Which traffic source drives the most sessions? | `01_Finding_Top_Traffic_Sources.sql` |
+| 2 | How well does that source convert? | `02_Traffic_Source_Conversion_Rate.sql` |
+| 3 | Did lowering the bid reduce traffic? | `03_Traffic_Source_Trending.sql` |
+| 4 | Do desktop and mobile convert differently? | `04_Bid_Optimization_for_Paid_Traffic.sql` |
+| 5 | Did device-specific bid changes shift traffic? | `05_Trending_with_Granular_Segments.sql` |
 
-- Identifying the traffic sources generating the most website sessions.
-- Evaluating campaign effectiveness using session-to-order conversion rates.
-- Investigating changes in traffic volume following a reduction in advertising bids.
-- Comparing campaign performance across desktop and mobile devices.
-- Exploring whether device-specific bid adjustments are reflected in traffic patterns.
+## Step 1: Finding the Top Traffic Source
 
-## 2. Analysis & Findings
+**Question:** Which UTM source and campaign generate the most website sessions?
 
-### 2.1 Identifying the Top Traffic Sources
+Sessions before 12 April 2012 were grouped by `utm_source`, `utm_campaign` and `http_referer`.
 
-**Business Question: Which traffic sources drive the most website traffic?**
+**Finding:** `gsearch / nonbrand` is the largest source of traffic, so it becomes the focus of the rest of the analysis.
 
-Before evaluating campaign performance, we first need to understand where website visitors are coming from.
+## Step 2: Measuring Conversion Rate
 
-Using traffic source (`utm_source`), campaign (`utm_campaign`) and referring website (`http_referer`), we aggregate website sessions to identify the largest sources of traffic.
+**Question:** How effectively does `gsearch / nonbrand` turn sessions into orders?
 
-**SQL:** `01_Finding_Top_Traffic_Sources.sql`
+Sessions were joined to orders (`LEFT JOIN`) to calculate the session-to-order conversion rate for sessions before 14 April 2012.
 
-**Key Finding:**
+| sessions | orders | session_to_order_conv_rt |
+|---|---|---|
+| 3895 | 112 | 2.88% |
 
-Google Search's non-brand campaign (`gsearch / nonbrand`) is the largest traffic source, making it the primary candidate for further investigation.
+**Finding:** The conversion rate is low [(x.xx%)], which raises questions about whether the campaign's ad spend is being used efficiently. The company responded by reducing its bid on 12 April 2012.
 
-### 2.2 Evaluating Campaign Effectiveness
+## Step 3: Trending Sessions After the Bid Reduction
 
-**Business Question: How effectively does the top traffic source convert website visitors into orders?**
+**Question:** Is the bid reduction reflected in website traffic?
 
-Generating a large volume of traffic does not necessarily translate into business value. To evaluate the effectiveness of the `gsearch / nonbrand` campaign, we calculate its **session-to-order conversion rate**, defined as the proportion of website sessions that result in an order.
+Weekly `gsearch / nonbrand` sessions were tracked up to 12 May 2012.
 
-**SQL:** `02_Traffic_Source_Conversion_Rate.sql`
+![Weekly gsearch nonbrand sessions](./images/weekly_sessions.png)
 
-**Key Finding:**
+**Finding:** Sessions fell after the bid reduction, consistent with lower bids buying less traffic.
 
-The campaign's conversion rate is relatively low, suggesting that a substantial proportion of website sessions do not result in purchases.
+## Step 4: Segmenting by Device Type
 
-This raises the question of whether the company is spending too much on acquiring traffic that does not convert into orders.
+**Question:** The campaign had been bid uniformly across devices. Do some devices perform better than others?
 
-### 2.3 Investigating the Impact of a Bid Reduction
+Sessions, orders and conversion rate were broken down by `device_type` for sessions before 11 May 2012.
 
-**Business Question: Did the reduction in the campaign's advertising bid lead to a decrease in website traffic?**
+| device_type | sessions | orders | conv_rt |
+|---|---|---|---|
+| desktop | 3911 | 146 | 3.373% |
+| mobile | 2492 | 24 | 0.096% |
 
-Given the campaign's relatively low conversion rate, the company reduced its bid for the `gsearch / nonbrand` campaign on **12 April 2012**.
+**Finding:** Desktop converts far better than mobile (**3.373%** vs **0.096%**). This suggests shifting bids away from mobile and towards desktop.
 
-To investigate the impact of this adjustment, we examine the weekly trend in website sessions generated by this campaign, looking for changes in traffic volume around the bid reduction.
+## Step 5: Checking the Effect of Device-Level Bids
 
-**SQL:** `03_Traffic_Source_Trending.sql`
+**Question:** Did the device-specific bid adjustments change traffic as intended?
 
-**Key Finding:**
+Weekly desktop and mobile sessions were compared using conditional aggregation (`COUNT(DISTINCT CASE WHEN ...)`) between 15 April and 9 June 2012.
 
-The weekly traffic trend shows a decrease in website sessions following the bid reduction, suggesting that the lower bid was reflected in reduced traffic volume.
+![Weekly desktop vs mobile sessions](./images/weekly_sessions_by_device.png)
 
-This leads to another question: could the company improve campaign performance by adjusting bids differently across device types?
+**Finding:** Mobile sessions decreased while desktop sessions increased, in line with the intended direction of the adjustments.
 
-### 2.4 Comparing Campaign Performance Across Devices
+## Business Implications
 
-**Business Question: Do desktop and mobile users perform differently in terms of conversion?**
+The gap in conversion between desktop and mobile is a clear opportunity to optimise bids by device. However, traffic volume and conversion rates alone cannot show whether the changes improved profitability. That would require further analysis of advertising costs, revenue and return on ad spend (ROAS).
 
-So far, the campaign's performance has been evaluated at an aggregate level. However, desktop and mobile visitors may behave differently and have different conversion rates.
+## SQL Techniques
 
-If one device type converts significantly better than another, applying the same advertising bid across both devices may not be the most efficient strategy.
-
-We therefore segment the campaign's sessions and orders by device type and calculate the session-to-order conversion rate for each.
-
-**SQL:** `04_Bid_Optimization_for_Paid_Traffic.sql`
-
-**Key Findings:**
-
-| Device Type | Conversion Rate |
-| ----------- | --------------- |
-| Desktop     | 3.373%          |
-| Mobile      | 0.096%          |
-
-Desktop traffic converts substantially better than mobile traffic, with a conversion rate more than 35 times higher.
-
-**Business Implication:**
-
-The significant difference in conversion performance suggests an opportunity to optimise advertising bids by device type.
-
-Rather than allocating the same bid to both devices, the company could consider reducing mobile bids and increasing desktop bids to direct more advertising spend towards traffic with a higher likelihood of converting.
-
-### 2.5 Evaluating Device-Specific Bid Adjustments
-
-**Business Question: Are device-specific bid adjustments reflected in the distribution of website traffic?**
-
-Following the identification of the substantial conversion gap between desktop and mobile, the next step is to examine whether the device-specific bid adjustments are reflected in subsequent traffic patterns.
-
-We track weekly website sessions separately for desktop and mobile devices over the period from 15 April to 8 June 2012.
-
-**SQL:** `05_Trending_with_Granular_Segments.sql`
-
-**Key Findings:**
-
-The subsequent traffic trends show:
-
-- A decrease in mobile website sessions.
-- An increase in desktop website sessions.
-
-These trends are consistent with the intended direction of the device-specific bid adjustments: reducing mobile traffic while directing more traffic towards desktop.
-
-**Business Implication:**
-
-The observed changes suggest that device-specific bid adjustments are influencing the distribution of website traffic.
-
-However, traffic volume alone does not establish whether the adjustments improved overall campaign profitability. A further investigation into device-level revenue, conversion rates and advertising costs would be needed to evaluate the business impact of the changes.
-
-## 3. Overall Conclusions & Next Steps
-
-This investigation demonstrates how SQL can be used iteratively to investigate marketing performance and identify potential opportunities for optimisation.
-
-The analysis progressed from identifying the largest traffic source to examining campaign effectiveness, investigating the impact of bid changes, and exploring device-level performance differences.
-
-**Key Takeaways:**
-
-1. **Traffic Source Identification:** Google Search's non-brand campaign (`gsearch / nonbrand`) is the largest source of website traffic.
-2. **Campaign Effectiveness:** Its relatively low session-to-order conversion rate raises questions about the efficiency of the advertising spend.
-3. **Bid Adjustment:** Following a reduction in the campaign bid on 12 April 2012, weekly website sessions decreased.
-4. **Device-Level Performance:** Desktop traffic converts at 3.373%, substantially higher than mobile traffic at 0.096%, suggesting an opportunity for device-specific bid optimisation.
-5. **Traffic Distribution:** Subsequent traffic trends show decreasing mobile sessions and increasing desktop sessions, consistent with the intended direction of the bid adjustments.
-
-**Potential Further Investigations:**
-
-- Compare revenue and revenue per session across desktop and mobile devices.
-- Calculate advertising cost per order and return on advertising spend (ROAS) by device type.
-- Investigate whether the increase in desktop traffic translates into higher overall revenue and profitability.
-- Examine whether mobile's low conversion rate is consistent across different landing pages and traffic segments.
-
-Ultimately, the objective is not simply to maximise website traffic, but to allocate advertising spend towards the traffic sources and devices that generate the greatest business value.
-
----
-
-## 4. Tools & Technologies
-
-- **Database:** MySQL
-- **Language:** SQL
-- **Key SQL Techniques:** Aggregation, `GROUP BY`, `ORDER BY`, `LEFT JOIN`, conditional aggregation, date filtering and time-series analysis.
+`GROUP BY` / `ORDER BY` aggregation · `LEFT JOIN` · conditional aggregation · date filtering · weekly time-series analysis · conversion rate calculation
