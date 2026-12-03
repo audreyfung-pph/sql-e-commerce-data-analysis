@@ -40,7 +40,7 @@ Sessions were joined to orders (`LEFT JOIN`) to calculate the session-to-order c
 
 Weekly `gsearch / nonbrand` sessions were tracked up to 12 May 2012.
 
-![Weekly gsearch nonbrand sessions](./images/weekly_sessions.png)
+<img src="./images/weekly_sessions.png" alt="Weekly gsearch nonbrand sessions" width="600">
 
 **Finding:** Sessions fell after the bid reduction, consistent with lower bids buying less traffic.
 
@@ -63,7 +63,9 @@ Sessions, orders and conversion rate were broken down by `device_type` for sessi
 
 Weekly desktop and mobile sessions were compared using conditional aggregation (`COUNT(DISTINCT CASE WHEN ...)`) between 15 April and 9 June 2012.
 
-![Weekly desktop vs mobile sessions](./images/weekly_sessions_by_device.png)
+
+<img src="./images/weekly_sessions_by_device.png" alt="Weekly gsearch nonbrand sessions by device" width="600">
+
 
 **Finding:** Mobile sessions decreased while desktop sessions increased, in line with the intended direction of the adjustments.
 
