@@ -8,7 +8,7 @@ The data is the fictional *Maven Fuzzy Factory* database from Maven Analytics' c
 
 | # | Analysis | Key finding |
 |---|---|---|
-| 1 | [Traffic Source Analysis & Bid Optimisation](./traffic_source_analysis/README.md) | Desktop converts at 3.373% vs 0.096% for mobile, pointing to a bid reallocation opportunity for the top traffic source Gsearch |
+| 1 | [Traffic Source Analysis & Bid Optimisation](./Traffic%20Source%20Analysis/README.md) | Desktop converts at 3.373% vs 0.096% for mobile, pointing to a bid reallocation opportunity for the top traffic source Gsearch |
 | 2 | Website Performance Analysis | [one-line finding] |
 <!-- | 3 | [Analysis Area 3] | [one-line finding] | -->
 <!-- | 4 | [Analysis Area 4] | [one-line finding] | -->
