@@ -4,6 +4,19 @@ Business-driven SQL analyses of an e-commerce company using **MySQL**. Each anal
 
 The data is the fictional *Maven Fuzzy Factory* database from Maven Analytics' course *Advanced SQL: MySQL for Ecommerce Data Analysis*.
 
+## Dataset
+
+The *Maven Fuzzy Factory* database models an online retailer selling toys, with data on website traffic, user behaviour, orders and refunds.
+
+| Table | Description | Rows |
+|---|---|---|
+| `website_sessions` | One row per website visit, with traffic source, campaign and device type | 472,871 |
+| `website_pageviews` | One row per page viewed within a session | 1,188,124 |
+| `orders` | One row per customer order | 32,313 |
+| `order_items` | One row per item within an order | 40,025 |
+| `order_item_refunds` | One row per refunded item | 1,731 |
+| `products` | Product catalogue | 4 |
+
 ## Analyses
 
 | # | Analysis | Key finding |
