@@ -14,6 +14,8 @@ This analysis follows one line of investigation: find the largest traffic source
 | 4 | Do desktop and mobile convert differently? | `04_Bid_Optimization_for_Paid_Traffic.sql` |
 | 5 | Did device-specific bid changes shift traffic? | `05_Trending_with_Granular_Segments.sql` |
 
+The full walkthrough, with questions, SQL code, result tables, plots and conclusions in one place, is in [Traffic_Source_Analysis_Report.ipynb](./Traffic_Source_Analysis_Report.ipynb).
+
 ## Step 1: Finding the Top Traffic Source
 
 **Question:** Which UTM source and campaign generate the most website sessions?
