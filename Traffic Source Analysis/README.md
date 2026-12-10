@@ -8,11 +8,11 @@ This analysis follows one line of investigation: find the largest traffic source
 
 | Step | Question | Script |
 |---|---|---|
-| 1 | Which traffic source drives the most sessions? | `01_Finding_Top_Traffic_Sources.sql` |
-| 2 | How well does that source convert? | `02_Traffic_Source_Conversion_Rate.sql` |
-| 3 | Did lowering the bid reduce traffic? | `03_Traffic_Source_Trending.sql` |
-| 4 | Do desktop and mobile convert differently? | `04_Bid_Optimization_for_Paid_Traffic.sql` |
-| 5 | Did device-specific bid changes shift traffic? | `05_Trending_with_Granular_Segments.sql` |
+| 1 | Which traffic source drives the most sessions? | [`01_Finding_Top_Traffic_Sources.sql`](./SQL_scripts/01_Finding_Top_Traffic_Sources.sql) |
+| 2 | How well does that source convert? | [`02_Traffic_Source_Conversion_Rate.sql`](./SQL_scripts/02_Traffic_Source_Conversion_Rate.sql) |
+| 3 | Did lowering the bid reduce traffic? | [`03_Traffic_Source_Trending.sql`](./SQL_scripts/03_Traffic_Source_Trending.sql) |
+| 4 | Do desktop and mobile convert differently? | [`04_Bid_Optimization_for_Paid_Traffic.sql`](./SQL_scripts/04_Bid_Optimization_for_Paid_Traffic.sql) |
+| 5 | Did device-specific bid changes shift traffic? | [`05_Trending_with_Granular_Segments.sql`](./SQL_scripts/05_Trending_with_Granular_Segments.sql) |
 
 The full walkthrough, with questions, SQL code, result tables, plots and conclusions in one place, is in [Traffic_Source_Analysis_Report.ipynb](./Traffic_Source_Analysis_Report.ipynb).
 
