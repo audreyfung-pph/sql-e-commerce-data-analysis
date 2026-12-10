@@ -4,6 +4,10 @@ Business-driven SQL analyses of an e-commerce company using **MySQL**. Each anal
 
 The data is the fictional *Maven Fuzzy Factory* database from Maven Analytics' course *Advanced SQL: MySQL for Ecommerce Data Analysis*.
 
+- **Tools:** MySQL (database), MySQL Workbench (query editor), Python (pandas, matplotlib) for charts
+- **SQL techniques:** aggregation, joins, conditional aggregation (pivoting), temporary tables, subqueries, multi-step data preparation, date filtering, time-series analysis
+- **Business concepts:** traffic source analysis, bid optimisation, conversion rate, bounce rate, conversion funnel analysis, landing page and billing page testing, device segmentation
+
 ## Dataset
 
 The *Maven Fuzzy Factory* database models an online retailer selling toys, with data on website traffic, user behaviour, orders and refunds.
@@ -59,7 +63,3 @@ I used bounce rate and conversion funnel analysis to find weak points on the web
 
 [See the full analysis and queries](./Website%20Performance%20Analysis/README.md)
 
-## Tools & Techniques
-
-- **Tools:** MySQL (database), MySQL Workbench (query editor), Python (pandas, matplotlib) for charts
-- **SQL techniques:** aggregation, joins, conditional aggregation (pivoting), temporary tables, subqueries, multi-step data preparation, date filtering, conversion rate and bounce rate calculation, funnel analysis, time-series analysis
